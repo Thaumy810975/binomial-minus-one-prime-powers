@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Independently evaluate binomial coefficients for the A383505 note."""
+
+from math import comb, isqrt
+
+
+def check(condition, record):
+    if not condition:
+        raise AssertionError(record)
+
+
+def is_prime(n):
+    return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
+
+
+class PrimePowerBinomial:
+    """Binomial coefficients modulo p**e using factorial unit parts."""
+
+    def __init__(self, p, e):
+        self.p = p
+        self.e = e
+        self.modulus = p**e
+        self.prefix = [1]
+        for u in range(1, self.modulus):
+            factor = u if u % p else 1
+            self.prefix.append(self.prefix[-1] * factor % self.modulus)
+
+    def factorial_parts(self, n):
+        """Return v_p(n!) and (n! / p**v_p(n!)) modulo p**e."""
+        valuation, unit = 0, 1
+        while n:
+            blocks, tail = divmod(n, self.modulus)
+            unit *= pow(self.prefix[-1], blocks, self.modulus) * self.prefix[tail]
+            unit %= self.modulus
+            n //= self.p
+            valuation += n
+        return valuation, unit
+
+    def choose(self, n, k):
+        if k > n:
+            return 0
+        v_n, u_n = self.factorial_parts(n)
+        v_k, u_k = self.factorial_parts(k)
+        v_rest, u_rest = self.factorial_parts(n - k)
+        valuation = v_n - v_k - v_rest
+        if valuation >= self.e:
+            return 0
+        return u_n * self.p**valuation * pow(u_k * u_rest, -1, self.modulus) % self.modulus
+
+
+def check_small_coefficients():
+    cases = 0
+    for p in (2, 3, 5, 7):
+        for e in range(1, 5):
+            formula = PrimePowerBinomial(p, e)
+            for n in range(121):
+                for k in range(n + 2):
+                    expected = comb(n, k) % formula.modulus
+                    check(formula.choose(n, k) == expected, (p, e, n, k, expected))
+                    cases += 1
+    print(f"Exact binomial cross-check: {cases:,} coefficients.")
+
+
+def check_prime_powers():
+    criteria = witnesses = 0
+    for p in range(2, 101):
+        if not is_prime(p):
+            continue
+        e = 1
+        while (n := p**e) <= 50_000:
+            formula = PrimePowerBinomial(p, e)
+            actual = formula.choose(n * (n - 1), n)
+            if n <= 300:
+                check(actual == comb(n * (n - 1), n) % n, (n, actual))
+            if p in (2, 3):
+                expected_minimum = e <= 2
+            else:
+                reduced_power = p**((e - 1) // 3)
+                central = comb(2 * reduced_power - 1, reduced_power - 1)
+                expected_minimum = central % n == 1
+            check((actual == n - 1) == expected_minimum, (p, e, actual))
+            criteria += 1
+            if p != 2:
+                d = 2 if p == 3 else 3
+                k = p**(e + max(0, e - d)) - 1
+                check(formula.choose(n * k, k + 1) == n - 1, (p, e, k))
+                witnesses += 1
+            e += 1
+    print(f"First-candidate criteria: {criteria}. Odd prime-power witnesses: {witnesses}.")
+
+
+def check_wolstenholme_examples():
+    for p, expected_quotient in ((16_843, 3_323), (2_124_679, 1_624_374)):
+        check(is_prime(p), (p, "primality"))
+        modulus = p**5
+        central = 1
+        for u in range(1, p):
+            central = central * (1 + p * pow(u, -1, modulus)) % modulus
+        quotient, remainder = divmod(central - 1, p**4)
+        check(remainder == 0 and quotient == expected_quotient != 0, (p, quotient, remainder))
+        print(f"p = {p:,}: (C_1 - 1) / p^4 is congruent to {quotient:,} modulo p.")
+
+
+if __name__ == "__main__":
+    check_small_coefficients()
+    check_prime_powers()
+    check_wolstenholme_examples()
+    print("All checks passed.")

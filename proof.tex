@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime-power cases of a binomial congruence in OEIS A383505},pdfauthor={Zhang Weizhi}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Prime-power cases of a binomial congruence in OEIS A383505}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. For $p\ge5$, the fourth-power case is equivalent to the Wolstenholme prime condition. We also construct a solution for every odd prime power by applying Jacobsthal's binomial congruence.
+\end{abstract}
+
+\section{Problem and prior results}
+
+Jason Bard's OEIS A383505~\cite{oeis} defines $a(n)$ for positive integers $n$. We use $\binom{x}{y}=0$ for nonnegative integers $x<y$. For $n=1$, every integer is congruent to $-1$ modulo $1$, so $a(1)=0$. The entry records the formula for prime $n$, a conjecture for primes and prime squares, and the necessary congruence on $k$ stated below. Alekseyev commented that the conjecture holds, and Volkopat gave a Lean proof for prime squares~\cite{lean}. This note treats higher prime powers and gives a witness for odd prime powers. The results about the smallest possible $k$ have elementary proofs. The existence bound uses the classical congruence of Jacobsthal.
+
+\begin{lemma}\label{lem:min}
+If $n>1$ and $\binom{nk}{k+1}\equiv-1\pmod n$ for $k\ge0$, then $k\equiv-1\pmod n$.
+\end{lemma}
+
+\begin{proof}
+At $k=0$ the binomial coefficient equals $0$, so this case gives no solution for $n>1$. For $k\ge1$ we have $nk\ge k+1$, and the factorial definition gives
+\[
+(k+1)\binom{nk}{k+1}=nk\binom{nk-1}{k}.
+\]
+The right hand side is divisible by $n$. Reducing the left hand side modulo $n$ gives $-(k+1)$, hence $n\mid k+1$.
+\end{proof}
+
+\section{The smallest candidate}
+
+For each prime $p$ and integer $j\ge0$, write
+\[
+C_j=\binom{2p^j-1}{p^j-1}.
+\]
+In particular $C_0=1$. We work in $\mathbb Z_{(p)}$, the ring of fractions with denominators coprime to $p$. For $u,v$ in this ring, congruence modulo $p^r$ means $u-v\in p^r\mathbb Z_{(p)}$. If an integer $t$ belongs to $p^r\mathbb Z_{(p)}$, then $st\in p^r\mathbb Z$ for some integer $s$ coprime to $p$, so $p^r$ divides $t$. This gives ordinary congruence when $u$ and $v$ are integers.
+
+\newpage
+\begin{theorem}\label{thm:first}
+Let $p$ be prime and $e\ge1$ an integer.
+\begin{enumerate}
+\item For $p=2$ or $p=3$, $a(p^e)=p^e-1$ holds exactly when $e\le2$.
+\item For $p\ge5$,
+\[
+a(p^e)=p^e-1
+\quad\Longleftrightarrow\quad
+C_{\lfloor (e-1)/3\rfloor}\equiv1\pmod{p^e}.
+\]
+In particular every $p\ge5$ satisfies the equality for $1\le e\le3$, and the equality for $e=4$ holds precisely for Wolstenholme primes, defined by $C_1\equiv1\pmod{p^4}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $n=p^e$. The factorial product, with the leading numerator divided by $n$, yields
+\begin{align*}
+\binom{n(n-1)}{n}
+&=(n-1)\prod_{u=1}^{n-1}\frac{n(n-1)-u}{u}\\
+&=(n-1)(-1)^{n-1}\prod_{u=1}^{n-1}\left(1+\frac n u-\frac{n^2}u\right)
+\equiv (-1)^n C_e\pmod{p^e}.
+\end{align*}
+For the congruence, $1\le u<n$ gives $v_p(u)\le e-1$, where $v_p(u)$ is the exponent of $p$ in $u$. Thus $n/u\in\mathbb Z_{(p)}$ and $n^2/u\in p^{e+1}\mathbb Z_{(p)}$. We replace $n-1$ by $-1$ and use the product $C_e=\prod_{u=1}^{n-1}(1+n/u)$.
+
+For $j\ge1$, set $P=p^j$ and define
+\[
+R_j=\prod_{\substack{1\le u<P\\p\nmid u}}(1+P/u).
+\]
+The factors in $C_j$ with $p\mid u$ form $C_{j-1}$ after writing $u=pv$, so $C_j=C_{j-1}R_j$. When $p$ is odd, or when $p=2$ and $j\ge2$, the involution $u\mapsto P-u$ on the product has no fixed point. For odd $p$, $P$ is odd. For $p=2$ and $j\ge2$, the only candidate $P/2$ is even and hence excluded. Each unordered pair contributes the factor
+\[
+(1+P/u)(1+P/(P-u))=1+\frac{2P^2}{u(P-u)}.
+\]
+If $p=2$ and $j\ge2$, every such factor is $1$ modulo $2^{2j+1}$. It follows that $C_e\equiv C_1=3\pmod{32}$ for every $e\ge1$. Hence $v_2(C_e+1)=2$. The sign in the candidate congruence is positive, and Lemma~\ref{lem:min} now gives the claimed classification for $p=2$.
+
+Let $p$ be odd. Products of two or more paired corrections are multiples of $p^{4j}$ in $\mathbb Z_{(p)}$. Modulo $p^j$, the two inverse squares in a pair are both $u^{-2}$, and the coefficient $2/[u(P-u)]$ is $-2u^{-2}$. Consequently
+\[
+R_j\equiv 1-P^2 S_j\pmod{p^{3j}},\qquad
+S_j=\sum_{\substack{1\le u<P\\p\nmid u}}u^{-2}.
+\]
+Multiplication by $2$ permutes the units modulo $p^j$, so $S_j\equiv 2^{-2}S_j\pmod{p^j}$. Multiplying by $4$ gives $3S_j\equiv0\pmod{p^j}$. For $p=3$ this yields $R_j\equiv1\pmod{3^{3j-1}}$, hence $C_e\equiv C_1=10\pmod{3^5}$ for every $e\ge1$. Therefore $v_3(C_e-1)=2$. The candidate congruence has negative sign and is $-1$ modulo $3^e$ exactly when $e\le2$.
+
+For $p\ge5$, the factor $3$ is a unit in $\mathbb Z_{(p)}$. Thus $R_j\equiv1\pmod{p^{3j}}$ and $C_j\equiv C_{j-1}\pmod{p^{3j}}$. Set $h=\lfloor(e-1)/3\rfloor$. For $h<j\le e$ we have $3j\ge e$, so the successive congruences give $C_e\equiv C_h\pmod{p^e}$. The sign in the candidate congruence is negative, and Lemma~\ref{lem:min} shows that a successful candidate at $k=p^e-1$ is the first solution. For $e\le3$, $h=0$ and $C_h=1$. For $e=4$, $h=1$, which gives the stated Wolstenholme prime criterion.
+\end{proof}
+
+\section{A witness for odd prime powers}
+
+\begin{theorem}\label{thm:witness}
+For every odd prime $p$ and integer $e\ge1$, put $d=2$ if $p=3$ and $d=3$ if $p\ge5$. With $b=\max(0,e-d)$, the integer $k=p^{e+b}-1$ satisfies
+\[
+\binom{p^e k}{k+1}\equiv-1\pmod{p^e}.
+\]
+In particular, $a(p^e)\le p^{e+b}-1$ and $a(p^e)\ne-1$.
+\end{theorem}
+
+\begin{proof}
+Jacobsthal's congruence gives, for integers $N>M>0$,
+\[
+\binom{pN}{pM}\equiv\binom{N}{M}\pmod{p^{d+v_p(NM(N-M))}}.
+\]
+The case $p\ge5$ is equation (5) of Granville~\cite{granville}, and the case $p=3$ is the refinement following his equation (39), since $v_3(18)=2$.
+
+Set $A=p^{e+b}-1$ and $B=p^b$. We have $A>B>0$ since $p\ge3$ and $e\ge1$. Also $p^eB=k+1$. For $1\le j\le e$, take $N=p^{j-1}A$ and $M=p^{j-1}B$. The valuation of $NM(N-M)$ is at least $v_p(M)=j-1+b$, since both other factors are nonzero integers. The congruence modulus is therefore divisible by $p^e$ because $d+b\ge e$. Running through all $j$ yields
+\[
+\binom{p^e k}{k+1}\equiv\binom{A}{B}\pmod{p^e}.
+\]
+The factorial product gives
+\[
+\binom{A}{B}=(-1)^B\prod_{u=1}^{B}\left(1-\frac{p^{e+b}}u\right).
+\]
+For $1\le u\le p^b$ we have $v_p(u)\le b$, so $p^{e+b}/u$ belongs to $p^e\mathbb Z_{(p)}$. The product is $1$ modulo $p^e$. As $p$ is odd, $B$ is odd and its sign is $-1$.
+\end{proof}
+
+\section{Reproducibility and acknowledgments}
+
+The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the first candidate succeeds at exponent $4$ and fails at exponent $5$.
+
+Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, wrote and ran the verifier, and drafted the notes. The proof and script are supplied for independent checking. Independent human review and priority for these deductions about A383505 have not been established.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J. Bard, \emph{OEIS A383505}, The On-Line Encyclopedia of Integer Sequences, 2025. \href{https://oeis.org/A383505}{Sequence entry}.
+\bibitem{lean} Volkopat, \emph{Proof: oeis-a383505}, Open Math Agents, pull request 37474, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/37474}{Lean source and discussion}.
+\bibitem{granville} A. Granville, \emph{Arithmetic properties of binomial coefficients. I. Binomial coefficients modulo prime powers}, CMS Conference Proceedings 20 (1997), 253--276. \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf}{Author's manuscript}.
+\end{thebibliography}
+\end{document}
