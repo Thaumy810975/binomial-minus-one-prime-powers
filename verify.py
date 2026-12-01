@@ -101,8 +101,21 @@ def check_wolstenholme_examples():
         print(f"p = {p:,}: (C_1 - 1) / p^4 is congruent to {quotient:,} modulo p.")
 
 
+def check_even_power_of_two_witnesses():
+    for r in range(1, 11):
+        q = 2**r
+        n = q**2
+        k = n * (q - 1) - 1
+        formula = PrimePowerBinomial(2, 2 * r)
+        check(formula.choose(n * k, k + 1) == n - 1, (n, k))
+        if r <= 4:
+            check(comb(n * k, k + 1) % n == n - 1, (n, k, "exact"))
+    print("Even powers of two: 10 witnesses, with four exact integer cross-checks.")
+
+
 if __name__ == "__main__":
     check_small_coefficients()
     check_prime_powers()
+    check_even_power_of_two_witnesses()
     check_wolstenholme_examples()
     print("All checks passed.")

@@ -15,12 +15,12 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. For $p\ge5$, the fourth-power case is equivalent to the Wolstenholme prime condition. We also construct a solution for every odd prime power by applying Jacobsthal's binomial congruence.
+Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. For $p\ge5$, the fourth-power case is equivalent to the Wolstenholme prime condition. We construct solutions for all odd prime powers and for every even power of $2$.
 \end{abstract}
 
 \section{Problem and prior results}
 
-Jason Bard's OEIS A383505~\cite{oeis} defines $a(n)$ for positive integers $n$. We use $\binom{x}{y}=0$ for nonnegative integers $x<y$. For $n=1$, every integer is congruent to $-1$ modulo $1$, so $a(1)=0$. The entry records the formula for prime $n$, a conjecture for primes and prime squares, and the necessary congruence on $k$ stated below. Alekseyev commented that the conjecture holds, and Volkopat gave a Lean proof for prime squares~\cite{lean}. This note treats higher prime powers and gives a witness for odd prime powers. The results about the smallest possible $k$ have elementary proofs. The existence bound uses the classical congruence of Jacobsthal.
+Jason Bard's OEIS A383505~\cite{oeis} defines $a(n)$ for positive integers $n$. We use $\binom{x}{y}=0$ for nonnegative integers $x<y$. For $n=1$, every integer is congruent to $-1$ modulo $1$, so $a(1)=0$. The entry records the formula for prime $n$, a conjecture for primes and prime squares, and the necessary congruence on $k$ stated below. Alekseyev commented that the conjecture holds, and Volkopat gave a Lean proof for prime squares~\cite{lean}. We treat the first candidate for all prime powers, then give explicit witnesses in two families. The witness for odd primes uses the classical congruence of Jacobsthal. The witness for even powers of $2$ uses finite products.
 
 \begin{lemma}\label{lem:min}
 If $n>1$ and $\binom{nk}{k+1}\equiv-1\pmod n$ for $k\ge0$, then $k\equiv-1\pmod n$.
@@ -115,9 +115,45 @@ The factorial product gives
 For $1\le u\le p^b$ we have $v_p(u)\le b$, so $p^{e+b}/u$ belongs to $p^e\mathbb Z_{(p)}$. The product is $1$ modulo $p^e$. As $p$ is odd, $B$ is odd and its sign is $-1$.
 \end{proof}
 
+\section{A witness for even powers of \texorpdfstring{$2$}{two}}
+
+\begin{theorem}\label{thm:two}
+For every integer $r\ge1$, set $Q=2^r$ and $n=Q^2$. Then $k=n(Q-1)-1$ satisfies
+\[
+\binom{nk}{k+1}\equiv-1\pmod n.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $c=Q-1$, $A=nc-1$, and $D=A-c=nc-Q$. Here $A>c\ge1$ since $n\ge4$. In the factorial product for $\binom{2^j A}{2^j c}$, the factors indexed by even denominators form $\binom{2^{j-1}A}{2^{j-1}c}$. The remaining factors, for $j=1,\ldots,2r$, give
+\[
+\binom{nk}{k+1}=\binom A c\prod_{j=1}^{2r}
+ \prod_{\substack{1\le u\le 2^jc\\2\nmid u}}
+ \left(1+\frac{2^jD}{u}\right),
+\]
+using $k=A$ and $k+1=nc$. In $\mathbb Z_{(2)}$, each correction is a multiple of $2^{r+1}$ since $Q\mid D$ and $j\ge1$. Thus all products of two or more corrections vanish modulo $n=2^{2r}$. Terms with $j\ge r$ vanish individually. We also have $D\equiv-Q\pmod n$.
+
+For $1\le j\le r$ put $H_j=\sum_{1\le u<2^j,\ 2\nmid u}u^{-1}$. For $j<r$ set $L=2^jQ$. Modulo $2^{r-j}$, the sum of the inverses of all odd $u$ with $1\le u<L$ is zero. In fact, $L$ is a multiple of $2^{r-j}$, and the involution $u\mapsto L-u$ gives pairs with opposite inverse residues. There is no fixed odd $u$ since $L/2$ is even. This map sends the odd $u$ in $L-2^j<u<L$ bijectively to the odds below $2^j$, negating each inverse residue. Thus the final interval contributes $-H_j$. Since $2^jc=L-2^j$, this yields
+\[
+\sum_{\substack{1\le u\le 2^jc\\2\nmid u}}u^{-1}
+\equiv H_j\pmod{2^{r-j}}.
+\]
+After multiplying by $Q2^j$, this congruence holds modulo $n$. Write $H=\sum_{j=1}^{r-1}2^j H_j$, with the empty sum interpreted as zero. The total factor multiplying $\binom{A}{c}$ is therefore $1-QH$ modulo $n$.
+
+The factorial product for the remaining coefficient is
+\[
+\binom A c=-\prod_{u=1}^{c}(1-nc/u),
+\]
+since $c$ is odd. Here $v_2(u)\le r-1$, so $nc/u$ is a multiple of $2^{r+1}$ in $\mathbb Z_{(2)}$. Linear expansion now gives $-\bigl(1-nc\sum_{u=1}^{c}u^{-1}\bigr)$ modulo $n$. Writing each $u$ uniquely as $2^{r-j}v$ with $v$ odd gives
+\[
+Q\sum_{u=1}^{Q-1}u^{-1} =\sum_{j=1}^{r}2^j H_j\equiv H\pmod Q.
+\]
+Because $c\equiv-1\pmod Q$, we have $nc\sum_{u=1}^{c}u^{-1}\equiv-QH\pmod n$. The remaining coefficient is congruent to $-(1+QH)$ modulo $n$. Multiplying by $1-QH$ gives $-(1+QH)(1-QH)=-1+nH^2\equiv-1\pmod n$.
+\end{proof}
+
 \section{Reproducibility and acknowledgments}
 
-The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the first candidate succeeds at exponent $4$ and fails at exponent $5$.
+The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:two} for $1\le r\le10$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the first candidate succeeds at exponent $4$ and fails at exponent $5$.
 
 Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, wrote and ran the verifier, and drafted the notes. The proof and script are supplied for independent checking. Independent human review and priority for these deductions about A383505 have not been established.
 
