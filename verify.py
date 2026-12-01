@@ -146,22 +146,32 @@ def check_wolstenholme_examples():
         print(f"p = {p:,}: (C_1 - 1) / p^4 is congruent to {quotient:,} modulo p.")
 
 
-def check_even_power_of_two_witnesses():
+def check_binary_minima():
+    checked_earlier = 0
     for r in range(1, 11):
         q = 2**r
         n = q**2
-        k = n * (q - 1) - 1
+        expected = q - 1
         formula = PrimePowerBinomial(2, 2 * r)
-        check(formula.choose(n * k, k + 1) == n - 1, (n, k))
+        for c in range(1, expected + 1):
+            k = n * c - 1
+            check((formula.choose(n * k, k + 1) == n - 1) == (c == expected),
+                  (n, c, expected))
+        checked_earlier += expected - 1
         if r <= 4:
+            k = n * expected - 1
             check(comb(n * k, k + 1) % n == n - 1, (n, k, "exact"))
-    print("Even powers of two: 10 witnesses, with four exact integer cross-checks.")
+    print(f"Even powers of two: 10 minima, {checked_earlier:,} earlier candidates excluded.")
+
+    for exponent, expected in ((3, 10), (5, 42), (7, 41), (9, 578), (11, 3150), (13, 3445)):
+        check_minimum(2, exponent, expected)
+    print("Odd powers of two: checked exact minima at exponents 3, 5, 7, 9, 11, and 13.")
 
 
 if __name__ == "__main__":
     check_small_coefficients()
     check_prime_powers()
-    check_even_power_of_two_witnesses()
+    check_binary_minima()
     check_scaling_ratios()
     check_exact_minima()
     check_wolstenholme_examples()

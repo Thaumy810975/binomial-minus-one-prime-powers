@@ -15,12 +15,12 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. We determine the exact minimum at $p^4$ and $p^5$ for $p\ge5$. The fifth-power criterion uses a finite harmonic sum modulo $p$. We construct solutions for all odd prime powers and for every even power of $2$.
+Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. We determine the exact minimum at $p^4$ and $p^5$ for $p\ge5$. The fifth-power criterion uses a finite harmonic sum modulo $p$. We construct solutions for all odd prime powers and determine the exact minimum for every even power of $2$.
 \end{abstract}
 
 \section{Problem and prior results}
 
-Jason Bard's OEIS A383505~\cite{oeis} defines $a(n)$ for positive integers $n$. We use $\binom{x}{y}=0$ for nonnegative integers $x<y$. For $n=1$, every integer is congruent to $-1$ modulo $1$, so $a(1)=0$. The entry records the formula for prime $n$, a conjecture for primes and prime squares, and the necessary congruence on $k$ stated below. Alekseyev commented that the conjecture holds, and Volkopat gave a Lean proof for prime squares~\cite{lean}. We treat the first candidate for all prime powers, then give explicit witnesses in two families. The witness for odd primes uses the classical congruence of Jacobsthal. The witness for even powers of $2$ uses finite products.
+Jason Bard's OEIS A383505~\cite{oeis} defines $a(n)$ for positive integers $n$. We use $\binom{x}{y}=0$ for nonnegative integers $x<y$. For $n=1$, every integer is congruent to $-1$ modulo $1$, so $a(1)=0$. The entry records the formula for prime $n$, a conjecture for primes and prime squares, and the necessary congruence on $k$ stated below. Alekseyev commented that the conjecture holds, and Volkopat gave a Lean proof for prime squares~\cite{lean}. We treat the first candidate for all prime powers, then give explicit witnesses in two families. The witness for odd primes uses the classical congruence of Jacobsthal. The minimum for even powers of $2$ follows from finite products and a necessary binary valuation identity.
 
 \begin{lemma}\label{lem:min}
 If $n>1$ and $\binom{nk}{k+1}\equiv-1\pmod n$ for $k\ge0$, then $k\equiv-1\pmod n$.
@@ -262,7 +262,7 @@ stated harmonic criterion. If none passes it, then $c=p^2$ is first
 by Theorem~\ref{thm:witness} with $b=2$.
 \end{proof}
 
-\section{A witness for even powers of \texorpdfstring{$2$}{two}}
+\section{Powers of \texorpdfstring{$2$}{two}}
 
 \begin{theorem}\label{thm:two}
 For every integer $r\ge1$, set $Q=2^r$ and $n=Q^2$. Then $k=n(Q-1)-1$ satisfies
@@ -298,9 +298,84 @@ Q\sum_{u=1}^{Q-1}u^{-1} =\sum_{j=1}^{r}2^j H_j\equiv H\pmod Q.
 Because $c\equiv-1\pmod Q$, we have $nc\sum_{u=1}^{c}u^{-1}\equiv-QH\pmod n$. The remaining coefficient is congruent to $-(1+QH)$ modulo $n$. Multiplying by $1-QH$ gives $-(1+QH)(1-QH)=-1+nH^2\equiv-1\pmod n$.
 \end{proof}
 
+\subsection{Excluding earlier candidates}
+
+\begin{lemma}\label{lem:binary}
+Let $e\ge2$, $n=2^e$, and $1\le c<n$. If $k=nc-1$ satisfies
+$\binom{nk}{k+1}\equiv-1\pmod n$, then $c$ is odd and
+\[
+ \lfloor\log_2 c\rfloor+v_2(c+1)=e-1.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $A=nc-1$, $D=A-c=nc-(c+1)$ and $t=\lfloor\log_2 c\rfloor$. By
+splitting the factorial products into even and odd denominators as above,
+\[
+ \binom{nk}{nc}=(-1)^c P\prod_{j=1}^{e}R_j,\qquad
+ P=\prod_{u=1}^{c}(1-nc/u),\qquad
+ R_j=\prod_{\substack{1\le u\le 2^jc\\2\nmid u}}(1+2^jD/u).
+\]
+All factors lie in $\mathbb Z_{(2)}$ because $v_2(u)\le t\le e-1$
+in the first product and all other denominators are odd.
+If $c$ is even, then every $nc/u$ is divisible by $4$, since
+$e+v_2(c)-t\ge2$. In $R_1$ every factor is $-1$ modulo $4$ because
+$D$ is odd, and there are exactly $c$ factors, so $R_1\equiv1\pmod4$.
+Every $R_j$ with $j\ge2$ is $1$ modulo $4$. The binomial coefficient is
+then $1$ modulo $4$, excluding even $c$.
+
+For odd $c$, exactly one denominator, $u=2^t$, has valuation $t$.
+Its correction in $P$ has valuation $e-t\ge1$, and all other corrections
+are divisible by $2^{e-t+1}$. Thus $v_2(P-1)=e-t$.
+If $c=n-1$, then $2^e\mid D$, all $R_j$ are $1$ modulo $n$, and $P$
+differs from $1$ modulo $n$ by the valuation just computed. This excludes
+$c=n-1$.
+
+For any other odd $c$, put $b=v_2(c+1)$, so $1\le b<e$ and $v_2(D)=b$.
+Every factor of $R_1$ is $1$ plus a correction of valuation $b+1$.
+The sum of the corrections divided by $2^{b+1}$ is odd, since there
+are $c$ summands each congruent to $1$ modulo $2$. Products of two
+or more corrections are divisible by $2^{b+2}$. This gives
+$R_1\equiv1+2^{b+1}\pmod{2^{b+2}}$. All later ratios are $1$ modulo
+$2^{b+2}$, so $v_2(\prod_jR_j-1)=b+1$.
+If $b+1$ and $e-t$ are distinct, the valuation of $P\prod_j R_j-1$
+is their minimum, by expanding $(1+(P-1))(1+(\prod_jR_j-1))$.
+For $t\ge1$ this minimum is below $e$. For $t=0$, we have $c=1$,
+$b=1$, and the minimum is below $e$ whenever the two values differ.
+Therefore $P\prod_jR_j\equiv1\pmod n$ requires $b+1=e-t$.
+\end{proof}
+
+\begin{theorem}\label{thm:binary-min}
+For every integer $r\ge1$,
+\[
+ a(2^{2r})=2^{2r}(2^r-1)-1.
+\]
+If $r\ge2$ and $n=2^{2r+1}$, every solution satisfies
+$k\ge n(5\cdot2^{r-1}-1)-1$.
+\end{theorem}
+
+\begin{proof}
+A solution must have $k=nc-1$ for $c\ge1$ by Lemma~\ref{lem:min}.
+When $e=2r$, the established witness has $c=2^r-1<n$. For each successful
+$c<n$, Lemma~\ref{lem:binary} gives $b+t=2r-1$. From
+$c+1\le2^{t+1}$ we obtain $b\le t+1$, so $t\ge r-1$. If $t=r-1$,
+then $b=r$, and the only positive multiple of $2^r$ up to $2^r$ is
+$2^r$, so $c=2^r-1$. If $t\ge r$, then $c\ge2^r$. This proves
+minimality, including $r=1$.
+
+When $e=2r+1$ and $r\ge2$, Lemma~\ref{lem:binary} gives $b+t=2r$
+for a successful $c<n$. Thus $t\ge r$. Equality $t=r$ would give
+$b=r$ and would require an odd multiple of $2^r$ in the interval
+$(2^r,2^{r+1}]$, which does not exist. If $t=r+1$, then $b=r-1$, and
+$c+1>2^{r+1}=4\cdot2^{r-1}$. Its smallest possible odd multiplier
+of $2^{r-1}$ is $5$. For $t\ge r+2$, we have $c\ge2^{r+2}$,
+which is larger than $5\cdot2^{r-1}-1$. The stated bound also holds
+when $c\ge n$, since $n=2^{2r+1}>5\cdot2^{r-1}-1$.
+\end{proof}
+
 \section{Reproducibility and acknowledgments}
 
-The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:two} for $1\le r\le10$. For Theorem~\ref{thm:minimum}, it checks exact ratios in 6,300 instances and exhausts all candidates through the stated upper bounds for $27$ and $p^4,p^5$ with $p=5,7,11,13,17,19$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the minima are $p^4-1$ at exponent $4$ and $p^6-1$ at exponent $5$.
+The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:binary-min} for $1\le r\le10$, checking all earlier admissible candidates. It also verifies the minima for the six odd exponents $3,5,7,9,11,13$. For Theorem~\ref{thm:minimum}, it checks exact ratios in 6,300 instances and exhausts all candidates through the stated upper bounds for $27$ and $p^4,p^5$ with $p=5,7,11,13,17,19$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the minima are $p^4-1$ at exponent $4$ and $p^6-1$ at exponent $5$.
 
 Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, wrote and ran the verifier, and drafted the notes. The proof and script are supplied for independent checking. Independent human review and priority for these deductions about A383505 have not been established.
 
