@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independently evaluate binomial coefficients for the A383505 note."""
 
+from fractions import Fraction
 from math import comb, isqrt
 
 
@@ -89,6 +90,50 @@ def check_prime_powers():
     print(f"First-candidate criteria: {criteria}. Odd prime-power witnesses: {witnesses}.")
 
 
+def check_scaling_ratios():
+    cases = 0
+    for p in (3, 5, 7, 11, 13, 17, 19, 23, 31, 43):
+        delta = comb(2 * p - 1, p - 1) - 1
+        for a in range(2, 37):
+            for b in range(1, a):
+                product = a * b * (a - b)
+                ratio = Fraction(comb(p * a, p * b), comb(a, b))
+                error = ratio - (1 + Fraction(product, 2) * delta)
+                exponent = 5 if p >= 7 or (p == 5 and product % 5 == 0) else 4
+                check(error.denominator % p != 0 and error.numerator % p**exponent == 0,
+                      (p, a, b, exponent, error))
+                cases += 1
+    print(f"Scaling-ratio checks: {cases:,} exact fractions.")
+
+
+def check_minimum(p, exponent, expected):
+    formula = PrimePowerBinomial(p, exponent)
+    n = formula.modulus
+    for c in range(1, expected + 1):
+        k = n * c - 1
+        works = formula.choose(n * k, k + 1) == n - 1
+        check(works == (c == expected), (p, exponent, c, expected))
+
+
+def check_exact_minima():
+    check_minimum(3, 3, 3)
+    for p in (5, 7, 11, 13, 17, 19):
+        delta = comb(2 * p - 1, p - 1) - 1
+        gamma, remainder = divmod(delta, p**3)
+        check(remainder == 0 and gamma % p != 0, (p, delta))
+        check_minimum(p, 4, p)
+        harmonic = 0
+        first = p * p
+        for j in range(1, p - 1):
+            harmonic = (harmonic + pow(j, -1, p)) % p
+            ell = j + 1
+            if ell % 2 == 0 and (2 * harmonic - ell * gamma) % p == 0:
+                first = ell * p - 1
+                break
+        check_minimum(p, 5, first)
+    print("Exact minimum checks: 13 moduli, exhausting every earlier admissible candidate.")
+
+
 def check_wolstenholme_examples():
     for p, expected_quotient in ((16_843, 3_323), (2_124_679, 1_624_374)):
         check(is_prime(p), (p, "primality"))
@@ -117,5 +162,7 @@ if __name__ == "__main__":
     check_small_coefficients()
     check_prime_powers()
     check_even_power_of_two_witnesses()
+    check_scaling_ratios()
+    check_exact_minima()
     check_wolstenholme_examples()
     print("All checks passed.")

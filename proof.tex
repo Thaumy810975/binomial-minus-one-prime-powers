@@ -15,7 +15,7 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. For $p\ge5$, the fourth-power case is equivalent to the Wolstenholme prime condition. We construct solutions for all odd prime powers and for every even power of $2$.
+Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. We determine the exact minimum at $p^4$ and $p^5$ for $p\ge5$. The fifth-power criterion uses a finite harmonic sum modulo $p$. We construct solutions for all odd prime powers and for every even power of $2$.
 \end{abstract}
 
 \section{Problem and prior results}
@@ -115,6 +115,153 @@ The factorial product gives
 For $1\le u\le p^b$ we have $v_p(u)\le b$, so $p^{e+b}/u$ belongs to $p^e\mathbb Z_{(p)}$. The product is $1$ modulo $p^e$. As $p$ is odd, $B$ is odd and its sign is $-1$.
 \end{proof}
 
+\section{The minimum at fourth and fifth powers}
+
+For a prime $p$, write $\Delta=\binom{2p-1}{p-1}-1$. The following short
+expansion of the Jacobsthal ratio gives the first solution at two further
+exponents. For related refinements in terms of Bernoulli numbers, see
+Cohen, Corollary 11.6.22~\cite{cohen}.
+
+\begin{lemma}\label{lem:ratio}
+Let $p$ be odd, and let $A>B>0$ be integers. Put $D=A-B$. Then
+\begin{equation}\label{eq:ratio}
+ \frac{\binom{pA}{pB}}{\binom AB}\equiv
+ 1+\frac{ABD}{2}\Delta\pmod{p^4}.
+\end{equation}
+For $p\ge7$ the congruence holds modulo $p^5$. For $p=5$ it holds
+modulo $p^5$ whenever $5\mid ABD$.
+\end{lemma}
+
+\begin{proof}
+The factorial product and cancellation of denominators divisible by $p$
+express the ratio as $\prod_{p\nmid u,\,1\le u<pB}(1+pD/u)$.
+Put $P=pB$. Pair $u$ with $P-u$. The only possible fixed point is $P/2$,
+which is either nonintegral or divisible by $p$ because $p$ is odd.
+The paired factor is $1+p^2AD f_u$ with $f_u=1/(u(P-u))$.
+Write $S_j=\sum_{p\nmid u,\,1\le u<P}u^{-j}$ and
+$H_j=\sum_{u=1}^{p-1}u^{-j}$. Summation over one representative from
+each pair gives
+\[
+ 2\sum_{\rm pairs} f_u\equiv-S_2-P S_3-P^2 S_4\pmod{p^3},
+\]
+by expanding $(P-u)^{-1}=-u^{-1}(1-P/u)^{-1}$ through degree two.
+Write $u=s+pt$ with $1\le s<p$ and $0\le t<B$. The expansion of
+$(s+pt)^{-2}$ gives
+\[
+ S_2\equiv B H_2-2p\left(\sum_{t=0}^{B-1}t\right)H_3
+                  +3p^2\left(\sum_{t=0}^{B-1}t^2\right)H_4\pmod{p^3}.
+\]
+Pairing $s$ with $p-s$ gives $H_3\equiv0\pmod p$, so $S_3\equiv0\pmod p$
+and $S_2\equiv B H_2\pmod{p^2}$. Thus the pair sum is $-B H_2/2$ modulo
+$p^2$. Products of two paired corrections vanish modulo $p^4$. Taking
+$A=2,B=1$ in the resulting linear expansion gives
+$\Delta\equiv-p^2H_2\pmod{p^4}$, and comparison gives \eqref{eq:ratio}.
+When $p\mid AD$ the same pair sum suffices modulo $p^5$, since $p^2AD$
+is divisible by $p^3$ and products of two corrections vanish modulo
+$p^5$. Multiplication by $ABD/2$ also raises the available precision in
+$\Delta\equiv-p^2H_2$ from $p^4$ to $p^5$ in this case.
+
+For $p\ge7$, multiplication by a unit whose fourth power differs from
+$1$ modulo $p$ gives $H_4\equiv0\pmod p$. Such a unit exists because
+$X^4-1$ has at most four roots over $\mathbb{F}_p$ and $p-1>4$.
+Expanding $(p-s)^{-3}\equiv-s^{-3}-3ps^{-4}\pmod{p^2}$ and summing gives
+$2H_3\equiv-3pH_4\equiv0\pmod{p^2}$. Now $S_2\equiv BH_2\pmod{p^3}$,
+$S_3\equiv BH_3-3p(\sum_t t)H_4\equiv0\pmod{p^2}$, and
+$S_4\equiv BH_4\equiv0\pmod p$. These give the pair sum modulo $p^3$.
+Also $H_2\equiv0\pmod p$ because multiplication by $2$ permutes the units
+and $4-1$ is a unit. Thus $\sum f_u\equiv0\pmod p$ and
+$2\sum f_u^2\equiv S_4\equiv0\pmod p$. Subtracting $\sum f_u^2$ from
+$(\sum f_u)^2$ shows the sum of cross terms in the paired product is zero
+modulo $p^5$. The linear expansion is therefore valid modulo $p^5$, and
+comparison with $A=2,B=1$ proves the claim for $p\ge7$.
+
+The remaining case is $p=5$ and $p\mid B$. Here $P$ is divisible by $p^2$
+and $S_3\equiv0\pmod p$, so the terms $P S_3$ and $P^2 S_4$ vanish modulo
+$p^3$. Since $p\mid B$, both sums $\sum_t t=B(B-1)/2$ and
+$\sum_t t^2=B(B-1)(2B-1)/6$ are divisible by $p$. Together with
+$H_3\equiv0\pmod p$, these give $S_2\equiv BH_2\pmod{p^3}$.
+Here $S_4\equiv BH_4\equiv0\pmod p$ by $p\mid B$, so the same identity
+for cross terms gives a linear expansion modulo $p^5$. Finally the
+factor $ABD/2$ is divisible by $p$, giving the required precision from
+$\Delta\equiv-p^2 H_2\pmod{p^4}$.
+\end{proof}
+
+\begin{theorem}\label{thm:minimum}
+One has $a(27)=80$. For every prime $p\ge5$,
+\[
+ a(p^4)=\begin{cases}
+ p^4-1 &\text{if }p^4\mid\Delta,\\
+ p^5-1 &\text{otherwise}.
+ \end{cases}
+\]
+For the fifth powers the following rules give the exact minimum.
+\begin{enumerate}
+ \item If $p^5\mid\Delta$, then $a(p^5)=p^5-1$.
+ \item If $v_p(\Delta)=4$, then $a(p^5)=p^6-1$.
+ \item If $v_p(\Delta)=3$, put $\gamma=\Delta/p^3\pmod p$.
+ Let $L$ be the set of even integers $2\le\ell\le p-1$ with
+ \[
+  2\sum_{u=1}^{\ell-1}u^{-1}\equiv\ell\gamma\pmod p.
+ \]
+ If $L$ is nonempty, then $a(p^5)=p^5(p\min L-1)-1$.
+ If $L$ is empty, then $a(p^5)=p^7-1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:min}, write $n=p^e$ and $k=nc-1$ with $c\ge1$.
+Then $A=k$ and $B=c$ satisfy $A>B>0$ in the cases at issue. In the
+product of scaling ratios from $\binom AB$ to $\binom{p^e A}{p^e B}$,
+all factors after the first are $1$ modulo $p^e$ for the exponents below.
+Indeed, in the $j$-th ratio $A,B,D$ are replaced by $p^{j-1}A,p^{j-1}B,
+p^{j-1}D$. For $j\ge2$ their product is divisible by $p^3$, and the
+$5$-adic condition in Lemma~\ref{lem:ratio} also holds. The bounds
+$v_3(\Delta)=2$ and $v_p(\Delta)\ge3$ for $p\ge5$ follow from
+$\binom52=10$ and the pairing argument in Theorem~\ref{thm:first}.
+It remains to combine the first ratio with
+\begin{equation}\label{eq:basemin}
+ \binom A c=(-1)^c\prod_{u=1}^{c}(1-nc/u).
+\end{equation}
+
+For $c<p$, \eqref{eq:basemin} is $(-1)^c$ modulo $n$, since every
+$u$ is a unit. For $e=4$, and also for $(p,e)=(3,3)$, the first ratio
+is $1+c(c+1)\Delta/2$ modulo $n$, by $A\equiv-1$ and
+$A-c\equiv-(c+1)$ modulo $n$. An even $c$ fails modulo $p$. An
+odd $c<p$ has $c(c+1)/2$ a unit, since $p-1$ is even. Such a $c$ is
+therefore admissible exactly if $p^e\mid\Delta$. If this divisibility
+holds then $c=1$ is first. Otherwise $c=p$ is a witness by
+Theorem~\ref{thm:witness} with $b=1$. This proves the first two claims.
+
+For $e=5$, if $p^5\mid\Delta$ the first candidate works by
+Theorem~\ref{thm:first}. If $v_p(\Delta)=4$, then $p\ge7$, since at
+$p=5$ one has $\Delta=125$. Apply Lemma~\ref{lem:ratio} modulo
+$p^5$ for every $c<p$ and use the same parity and unit argument to
+exclude them. For $c=p$, \eqref{eq:basemin} is $-1$ modulo $p^5$
+because $v_p(u)\le1$ and $p\mid c$. The ratio is $1$ modulo $p^5$
+because its correction includes the factor $c\Delta$. Hence $c=p$ is first.
+
+Suppose finally that $e=5$ and $v_p(\Delta)=3$. For $1\le c<p^2$
+we have $v_p(u)\le1$ throughout \eqref{eq:basemin}, so the base
+coefficient is congruent to $(-1)^c$ modulo $p^4$. An even $c$
+fails modulo $p$. If $c$ is odd and $p\nmid c(c+1)$, the first
+ratio has a nonzero correction modulo $p^4$ by \eqref{eq:ratio},
+so this $c$ fails as well. If $p\mid c$, then $v_p(c)=1$ and the
+base coefficient is $-1$ modulo $p^5$. The first ratio has a
+correction of valuation $4$, by Lemma~\ref{lem:ratio} modulo $p^5$
+and $p\nmid A(A-c)$. This excludes every remaining multiple of $p$.
+
+The remaining possibility is $c=\ell p-1$ for even $2\le\ell\le p-1$.
+In \eqref{eq:basemin}, the terms with $p\nmid u$ vanish modulo $p^5$.
+For $u=pv$, $1\le v<\ell$, the correction is $-p^4 c/v\equiv p^4/v$
+modulo $p^5$ because $c\equiv-1\pmod p$. Products of two corrections
+vanish. Thus the base coefficient is $-(1+p^4\sum_{v=1}^{\ell-1}v^{-1})$.
+Since $(A-c)/p\equiv-\ell\pmod p$ and $A\equiv c\equiv-1\pmod p$,
+Lemma~\ref{lem:ratio} gives the first ratio as $1-p^4\ell\gamma/2$
+modulo $p^5$. Their product is $-1$ modulo $p^5$ exactly under the
+stated harmonic criterion. If none passes it, then $c=p^2$ is first
+by Theorem~\ref{thm:witness} with $b=2$.
+\end{proof}
+
 \section{A witness for even powers of \texorpdfstring{$2$}{two}}
 
 \begin{theorem}\label{thm:two}
@@ -153,7 +300,7 @@ Because $c\equiv-1\pmod Q$, we have $nc\sum_{u=1}^{c}u^{-1}\equiv-QH\pmod n$. Th
 
 \section{Reproducibility and acknowledgments}
 
-The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:two} for $1\le r\le10$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the first candidate succeeds at exponent $4$ and fails at exponent $5$.
+The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:two} for $1\le r\le10$. For Theorem~\ref{thm:minimum}, it checks exact ratios in 6,300 instances and exhausts all candidates through the stated upper bounds for $27$ and $p^4,p^5$ with $p=5,7,11,13,17,19$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the minima are $p^4-1$ at exponent $4$ and $p^6-1$ at exponent $5$.
 
 Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, wrote and ran the verifier, and drafted the notes. The proof and script are supplied for independent checking. Independent human review and priority for these deductions about A383505 have not been established.
 
@@ -161,5 +308,6 @@ Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, 
 \bibitem{oeis} J. Bard, \emph{OEIS A383505}, The On-Line Encyclopedia of Integer Sequences, 2025. \href{https://oeis.org/A383505}{Sequence entry}.
 \bibitem{lean} Volkopat, \emph{Proof: oeis-a383505}, Open Math Agents, pull request 37474, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/37474}{Lean source and discussion}.
 \bibitem{granville} A. Granville, \emph{Arithmetic properties of binomial coefficients. I. Binomial coefficients modulo prime powers}, CMS Conference Proceedings 20 (1997), 253--276. \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf}{Author's manuscript}.
+\bibitem{cohen} H. Cohen, \emph{Number Theory, Vol. II: Analytic and Modern Tools}, Graduate Texts in Mathematics 240, Springer, 2007. \href{https://doi.org/10.1007/978-0-387-49894-2}{DOI}.
 \end{thebibliography}
 \end{document}
