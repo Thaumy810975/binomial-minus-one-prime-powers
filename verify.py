@@ -106,6 +106,53 @@ def check_scaling_ratios():
     print(f"Scaling-ratio checks: {cases:,} exact fractions.")
 
 
+def check_sixth_power_ratios():
+    cases = 0
+    for p in (5, 7, 11, 13, 17, 19, 23, 31):
+        delta = comb(2 * p - 1, p - 1) - 1
+        h4 = sum(Fraction(1, s**4) for s in range(1, p))
+        for a in range(2, 37):
+            for b in range(1, a):
+                product = a * b * (a - b)
+                ratio = Fraction(comb(p * a, p * b), comb(a, b))
+                expected = (1 + Fraction(product * delta, 2)
+                            - Fraction(p**4 * product * (a*a - a*b + b*b - 3), 4) * h4)
+                error = ratio - expected
+                check(error.denominator % p != 0 and error.numerator % p**6 == 0,
+                      (p, a, b, error))
+                cases += 1
+    print(f"Sixth-power scaling ratios: {cases:,} exact fractions.")
+
+
+def check_sixth_power_minima():
+    total = 0
+    for p, expected_first in ((5, 125), (7, 343), (11, 483), (13, 909)):
+        modulus = p * p
+        delta = comb(2 * p - 1, p - 1) - 1
+        check(delta % p**3 == 0 and delta % p**4 != 0, (p, delta))
+        h4 = sum(pow(s**4, -1, p) for s in range(1, p)) % p
+        gamma = (delta // p**3 + p * h4) % modulus
+        inverse_gamma = pow(gamma, -1, p)
+        harmonic = [0]
+        for s in range(1, p):
+            harmonic.append((harmonic[-1] + pow(s, -1, modulus)) % modulus)
+        predicted = {p**3}
+        for v, h_v in enumerate(harmonic):
+            j = (2 * h_v * inverse_gamma - 1) % p
+            ell = v * p + j + 1
+            if ell % 2 == 0 and (ell * gamma - 2 * h_v - 2 * p * harmonic[j]) % modulus == 0:
+                predicted.add(p * ell - 1)
+        check(min(predicted) == expected_first, (p, predicted, expected_first))
+        formula = PrimePowerBinomial(p, 6)
+        n = formula.modulus
+        for c in range(1, p**3 + 1):
+            residue = formula.choose(n * (n*c - 1), n*c)
+            check((residue == n - 1) == (c in predicted), (p, c, residue))
+            total += 1
+        print(f"p = {p}: sixth-power minimum at c = {expected_first:,}, a(p^6) = {n*expected_first-1:,}.")
+    print(f"Sixth-power minima: {total:,} admissible candidates checked.")
+
+
 def check_minimum(p, exponent, expected):
     formula = PrimePowerBinomial(p, exponent)
     n = formula.modulus
@@ -144,6 +191,13 @@ def check_wolstenholme_examples():
         quotient, remainder = divmod(central - 1, p**4)
         check(remainder == 0 and quotient == expected_quotient != 0, (p, quotient, remainder))
         print(f"p = {p:,}: (C_1 - 1) / p^4 is congruent to {quotient:,} modulo p.")
+        harmonic = 0
+        for j in range(1, p - 1):
+            harmonic = (harmonic + pow(j, -1, p)) % p
+            ell = j + 1
+            if ell % 2 == 0:
+                check((2 * harmonic - ell * quotient) % p != 0, (p, ell))
+        print(f"p = {p:,}: sixth-power rule gives c = p^2, so a(p^6) = p^8 - 1.")
 
 
 def check_binary_minima():
@@ -174,5 +228,7 @@ if __name__ == "__main__":
     check_binary_minima()
     check_scaling_ratios()
     check_exact_minima()
+    check_sixth_power_ratios()
+    check_sixth_power_minima()
     check_wolstenholme_examples()
     print("All checks passed.")

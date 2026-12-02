@@ -15,12 +15,12 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. We determine the exact minimum at $p^4$ and $p^5$ for $p\ge5$. The fifth-power criterion uses a finite harmonic sum modulo $p$. We construct solutions for all odd prime powers and determine the exact minimum for every even power of $2$.
+Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. We determine the exact minimum at $p^4$, $p^5$ and $p^6$ for $p\ge5$. The fifth- and sixth-power criteria use finite harmonic sums modulo $p$ and $p^2$. We construct solutions for all odd prime powers and determine the exact minimum for every even power of $2$.
 \end{abstract}
 
 \section{Problem and prior results}
 
-Jason Bard's OEIS A383505~\cite{oeis} defines $a(n)$ for positive integers $n$. We use $\binom{x}{y}=0$ for nonnegative integers $x<y$. For $n=1$, every integer is congruent to $-1$ modulo $1$, so $a(1)=0$. The entry records the formula for prime $n$, a conjecture for primes and prime squares, and the necessary congruence on $k$ stated below. Alekseyev commented that the conjecture holds, and Volkopat gave a Lean proof for prime squares~\cite{lean}. We treat the first candidate for all prime powers, then give explicit witnesses in two families. The witness for odd primes uses the classical congruence of Jacobsthal. The minimum for even powers of $2$ follows from finite products and a necessary binary valuation identity.
+Jason Bard's OEIS A383505~\cite{oeis} defines $a(n)$ for positive integers $n$. We use $\binom{x}{y}=0$ for nonnegative integers $x<y$. For $n=1$, every integer is congruent to $-1$ modulo $1$, so $a(1)=0$. The entry records the formula for prime $n$, a conjecture for primes and prime squares, and the necessary congruence on $k$ stated below. Alekseyev commented that the conjecture holds, and Volkopat gave a Lean proof for prime squares~\cite{lean}. We treat the first candidate for all prime powers and give explicit witnesses, along with exact minima at several exponents. The witness for odd primes uses the classical congruence of Jacobsthal. The minimum for even powers of $2$ follows from finite products and a necessary binary valuation identity.
 
 \begin{lemma}\label{lem:min}
 If $n>1$ and $\binom{nk}{k+1}\equiv-1\pmod n$ for $k\ge0$, then $k\equiv-1\pmod n$.
@@ -262,6 +262,164 @@ stated harmonic criterion. If none passes it, then $c=p^2$ is first
 by Theorem~\ref{thm:witness} with $b=2$.
 \end{proof}
 
+\section{The minimum at sixth powers}
+
+Set $h_j=\sum_{s=1}^j s^{-1}$ for $0\le j<p$, with $h_0=0$, and
+$H_i=\sum_{s=1}^{p-1}s^{-i}$. The extra harmonic term in the next
+lemma comes from keeping quadratic corrections in the paired product.
+For related refinements see Helou and Terjanian~\cite{helou} and
+Kumar~\cite{kumar}.
+
+\begin{lemma}\label{lem:ratio-six}
+For a prime $p\ge5$ and integers $A>B>0$, set $D=A-B$. Then
+\begin{equation}\label{eq:ratio-six}
+ \frac{\binom{pA}{pB}}{\binom AB}
+ \equiv 1+\frac{ABD}{2}\Delta
+   -\frac{p^4ABD}{4}(A^2-AB+B^2-3)H_4\pmod{p^6}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the paired product of Lemma~\ref{lem:ratio}, with $P=pB$,
+$f_u=1/[u(P-u)]$, and $S_j=\sum_{p\nmid u,\,1\le u<P}u^{-j}$.
+The inverse sums $H_2$ and $H_5$ vanish modulo $p$, the former by
+multiplication of units by $2$ and the latter by pairing $s$ with $p-s$.
+The expansion
+$(p-s)^{-3}\equiv-s^{-3}-3ps^{-4}-6p^2s^{-5}\pmod{p^3}$ gives
+$2H_3\equiv-3pH_4\pmod{p^3}$ upon summing.
+
+Write $u=s+pt$, where $1\le s<p$ and $0\le t<B$, and let
+$T_i=\sum_{t=0}^{B-1}t^i$. Expanding each $(s+pt)^{-j}$ to the displayed
+precision and using $H_5\equiv0\pmod p$ gives
+\begin{align*}
+ S_2 &\equiv BH_2-2pT_1H_3+3p^2T_2H_4\pmod{p^4},\\
+ S_3 &\equiv BH_3-3pT_1H_4\pmod{p^3},\\
+ S_4 &\equiv BH_4\pmod{p^2},\qquad S_5\equiv 0\pmod p.
+\end{align*}
+In degree at least four in $p$ no term is needed for $S_2$; the
+degree-three term is a multiple of $p^3 H_5$. The discarded terms
+for $S_3$ and $S_4$ have the respective factors $p^2H_5$ and $pH_5$.
+Expanding $(P-u)^{-1}=-u^{-1}(1-P/u)^{-1}$ gives
+\[
+ -2\sum_{\rm pairs} f_u
+ \equiv S_2+P S_3+P^2 S_4+P^3 S_5\pmod{p^4}.
+\]
+Substitute the expansions, $T_1=B(B-1)/2$ and
+$T_2=B(B-1)(2B-1)/6$. The coefficient of $pH_3$ is
+$B^2-2T_1=B$, and that of $p^2H_4$ is
+$3T_2-3BT_1+B^3=(B^3+B)/2$. Hence
+\[
+ -2\sum_{\rm pairs}f_u\equiv BH_2+\tfrac12p^2(B^3-2B)H_4\pmod{p^4},
+\]
+using $2H_3\equiv-3pH_4\pmod{p^3}$. In particular the sum of $f_u$ is
+zero modulo $p$. Expanding $(P-u)^{-2}$ gives
+$2\sum_{\rm pairs} f_u^2\equiv S_4+2P S_5\equiv BH_4\pmod{p^2}$.
+Thus the quadratic elementary symmetric sum of the $f_u$ is
+$-BH_4/4$ modulo $p^2$, by subtracting the sum of squares from
+the square of the sum and dividing by $2$. Terms of degree at least
+three in the product vanish modulo $p^6$ because the paired correction
+is $p^2AD f_u$. The resulting ratio is
+\[
+ 1-\frac{p^2ABD}{2}H_2
+   -\frac{p^4ABD}{4}(B^2-2+AD)H_4\pmod{p^6}.
+\]
+At $A=2,B=1$ this gives
+$\Delta\equiv-p^2H_2-p^4H_4/2\pmod{p^6}$. Substituting that identity
+and $AD=A^2-AB$ proves \eqref{eq:ratio-six}.
+\end{proof}
+
+\begin{theorem}\label{thm:sixth}
+Let $p\ge5$ be prime and $L=v_p(\Delta)$. The following rules
+give $a(p^6)=p^6c_*-1$.
+\begin{enumerate}
+ \item If $L\ge6$, then $c_*=1$.
+ \item If $L=5$, put $\gamma=\Delta/p^5$ and $\eta=H_4/p$.
+ Take the least odd $1\le c<p$ with
+ $2\gamma\equiv(c^2+c-2)\eta\pmod p$, or $c_*=p$ if there is none.
+ \item If $L=4$, take $c_*=p\ell-1$ for the least even
+ $2\le\ell\le p-1$ with $2h_{\ell-1}\equiv\ell\Delta/p^4\pmod p$,
+ or take $c_*=p^2$ if there is none.
+ \item If $L=3$, put $\gamma=\Delta/p^3+pH_4$.
+ For each even $2\le\ell<p^2$, write $\ell-1=vp+j$ with $0\le j<p$.
+ Take $c_*=p\ell-1$ for the least $\ell$ with
+ \[
+      \ell\gamma\equiv 2h_v+2p h_j\pmod{p^2},
+ \]
+ or take $c_*=p^3$ if there is none.
+\end{enumerate}
+The last rule needs at most $p$ candidate tests after tabulating
+$h_0,\dots,h_{p-1}$ modulo $p^2$. For each $v$, reduction modulo $p$
+determines $\ell\bmod p$ uniquely, since $\gamma$ is a unit. That
+residue determines $j$ from $j\equiv\ell-1\pmod p$ and $0\le j<p$.
+Discard the resulting $\ell$ if it is outside the stated range or is odd.
+\end{theorem}
+
+\begin{proof}
+As in Theorem~\ref{thm:minimum}, put $n=p^6$, $A=nc-1$ and $B=c$,
+where $c\ge1$ by Lemma~\ref{lem:min}. The first scaling ratio in
+\eqref{eq:ratio-six} is congruent to
+\begin{equation}\label{eq:first-six}
+ 1+\frac{c(c+1)}2\Delta
+   -\frac{p^4c(c+1)}4(c^2+c-2)H_4\pmod{p^6},
+\end{equation}
+since $A\equiv-1$ and $D\equiv-(c+1)$ modulo $p^6$. Later ratios
+are $1$ modulo $p^6$: $ABD$ is divisible by $p^3$ there and
+$v_p(\Delta)\ge3$ by Theorem~\ref{thm:first}. Their product can
+therefore be replaced by $1$. For $c\le p^3$, all factors of the
+unsigned product in \eqref{eq:basemin} are $1$ modulo $p$. Thus
+even $c$ in this range fail modulo $p$, since $1\not\equiv-1\pmod p$.
+
+If $L\ge6$, Theorem~\ref{thm:first} supplies $c=1$. In the cases
+$L=4,5$ we have $p\ge7$ because $\Delta=125$ at $p=5$. Hence
+$H_4\equiv0\pmod p$ by the unit permutation argument in
+Lemma~\ref{lem:ratio}, and $\eta$ belongs to $\mathbb Z_{(p)}$.
+If $L=5$ and $c<p$ is odd, then the base coefficient in
+\eqref{eq:basemin} is $-1$ modulo $p^6$. Both corrections in
+\eqref{eq:first-six} are multiples of $p^5c(c+1)/4$, with
+$c(c+1)$ a unit since $c\ne0,p-1$. Cancelling this common factor
+gives the rule modulo $p$. At $c=p$, both corrections vanish
+modulo $p^6$ and the base coefficient is $-1$ modulo $p^6$
+because $v_p(u)\le1$ for $1\le u\le p$ and $v_p(c)=1$.
+
+For $L=4$ and $c<p^2$ the unsigned base product is $1$ modulo $p^5$
+because $v_p(u)\le1$ for $1\le u\le c$. If $p\nmid c(c+1)$,
+the $\Delta$-term in \eqref{eq:first-six} has valuation $4$ while
+the $H_4$-term has valuation at least $5$. Such an odd $c$ fails
+modulo $p^5$. If $p\mid c$, the base product is $1$ modulo $p^6$
+because $v_p(c)=1$, but the $\Delta$-term has valuation $5$ and
+the $H_4$-term vanishes modulo $p^6$. The remaining odd candidates
+are $c=p\ell-1$ for even $2\le\ell\le p-1$. Only the denominators
+$u=ps$ with $1\le s<\ell$ contribute to the base product modulo $p^6$,
+giving $1-p^5c h_{\ell-1}$ because cross terms are multiples of $p^{10}$.
+The ratio is $1+p^5 c\ell(\Delta/p^4)/2$ modulo $p^6$.
+The product equals $1$ modulo $p^6$ precisely under the stated
+criterion, after division by $p^5c/2$. At $c=p^2$, the valuation
+of every base correction is at least $6$, and both ratio corrections
+vanish modulo $p^6$.
+
+For $L=3$ and $c<p^3$, every correction to the unsigned base product
+belongs to $p^{4+v_p(c)}\mathbb Z_{(p)}$ because $v_p(u)\le2$.
+If $p\nmid c+1$, the $\Delta$-term has valuation $3+v_p(c)$ and the
+$H_4$-term has valuation at least $4+v_p(c)$. This excludes all such
+odd $c$. The remaining odd candidates have $c=p\ell-1$, with
+even $2\le\ell<p^2$. Using $\ell-1=vp+j$, the denominators in the
+base product divisible by $p^2$ are $p^2s$ with $1\le s\le v$,
+giving the total correction $-p^4c h_v$. The denominators
+divisible by $p$ but not $p^2$ are $ps$ with $1\le s\le\ell-1$
+and $p\nmid s$. The sum of $s^{-1}$ over each full set of nonzero
+residues is zero modulo $p$ by pairing opposite residues.
+The partial block gives $h_j$, so the correction is $-p^5c h_j$.
+All cross terms vanish modulo $p^6$ because each correction has
+valuation at least $4$. In \eqref{eq:first-six}, $c+1=p\ell$
+and $c^2+c-2\equiv-2\pmod p$, so the two ratio corrections sum
+to $p^4 c\ell(\Delta/p^3+pH_4)/2$ modulo $p^6$.
+The unsigned product with the ratio is then $1$ modulo $p^6$
+exactly when $\ell\gamma\equiv 2h_v+2p h_j\pmod{p^2}$.
+If no candidate passes, $c=p^3$ works by Theorem~\ref{thm:witness}.
+In every case $nc-1$ increases strictly with $c$, which gives
+the claimed minimum.
+\end{proof}
+
 \section{Powers of \texorpdfstring{$2$}{two}}
 
 \begin{theorem}\label{thm:two}
@@ -375,7 +533,7 @@ when $c\ge n$, since $n=2^{2r+1}>5\cdot2^{r-1}-1$.
 
 \section{Reproducibility and acknowledgments}
 
-The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:binary-min} for $1\le r\le10$, checking all earlier admissible candidates. It also verifies the minima for the six odd exponents $3,5,7,9,11,13$. For Theorem~\ref{thm:minimum}, it checks exact ratios in 6,300 instances and exhausts all candidates through the stated upper bounds for $27$ and $p^4,p^5$ with $p=5,7,11,13,17,19$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the minima are $p^4-1$ at exponent $4$ and $p^6-1$ at exponent $5$.
+The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:binary-min} for $1\le r\le10$, checking all earlier admissible candidates. It also verifies the minima for the six odd exponents $3,5,7,9,11,13$. For Theorem~\ref{thm:minimum}, it checks exact ratios in 6,300 instances and exhausts all candidates through the stated upper bounds for $27$ and $p^4,p^5$ with $p=5,7,11,13,17,19$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the minima are $p^4-1$ at exponent $4$ and $p^6-1$ at exponent $5$. For Theorem~\ref{thm:sixth}, the verifier checks the ratio in 5,040 exact fractions and compares all $1\le c\le p^3$ against modular binomial coefficients for $p=5,7,11,13$. The respective first values of $c$ are $125,343,483,909$. For $p=16843,2124679$ it checks all even $\ell$ in the valuation-four criterion and finds none, so $a(p^6)=p^8-1$ at both primes.
 
 Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, wrote and ran the verifier, and drafted the notes. The proof and script are supplied for independent checking. Independent human review and priority for these deductions about A383505 have not been established.
 
@@ -383,6 +541,8 @@ Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, 
 \bibitem{oeis} J. Bard, \emph{OEIS A383505}, The On-Line Encyclopedia of Integer Sequences, 2025. \href{https://oeis.org/A383505}{Sequence entry}.
 \bibitem{lean} Volkopat, \emph{Proof: oeis-a383505}, Open Math Agents, pull request 37474, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/37474}{Lean source and discussion}.
 \bibitem{granville} A. Granville, \emph{Arithmetic properties of binomial coefficients. I. Binomial coefficients modulo prime powers}, CMS Conference Proceedings 20 (1997), 253--276. \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf}{Author's manuscript}.
+\bibitem{helou} C. Helou and G. Terjanian, \emph{On Wolstenholme's theorem and its converse}, Journal of Number Theory 128 (2008), 475--499. \href{https://doi.org/10.1016/j.jnt.2007.06.008}{DOI}.
+\bibitem{kumar} S. Kumar, \emph{Lucas' Theorem modulo $p^n$ via Harmonic sums}, 2026. \href{https://arxiv.org/abs/2610.25248}{arXiv:2610.25248}.
 \bibitem{cohen} H. Cohen, \emph{Number Theory, Vol. II: Analytic and Modern Tools}, Graduate Texts in Mathematics 240, Springer, 2007. \href{https://doi.org/10.1007/978-0-387-49894-2}{DOI}.
 \end{thebibliography}
 \end{document}
