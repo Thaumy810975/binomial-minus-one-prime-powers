@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independently evaluate binomial coefficients for the A383505 note."""
 
+from array import array
 from fractions import Fraction
 from math import comb, isqrt
 
@@ -21,7 +22,9 @@ class PrimePowerBinomial:
         self.p = p
         self.e = e
         self.modulus = p**e
-        self.prefix = [1]
+        compact_prefix = array("I", [1])
+        capacity = 1 << (8 * compact_prefix.itemsize)
+        self.prefix = compact_prefix if self.modulus <= capacity else [1]
         for u in range(1, self.modulus):
             factor = u if u % p else 1
             self.prefix.append(self.prefix[-1] * factor % self.modulus)
@@ -153,6 +156,62 @@ def check_sixth_power_minima():
     print(f"Sixth-power minima: {total:,} admissible candidates checked.")
 
 
+def check_seventh_power_ratios():
+    cases = 0
+    for p in (5, 7, 11, 13, 17, 19, 23, 31):
+        delta = comb(2*p-1, p-1) - 1
+        h4 = sum(Fraction(1, s**4) for s in range(1, p))
+        for a in range(2, 31):
+            for b in range(1, a):
+                product = a*b*(a-b)
+                if p in (5, 7) and product % p:
+                    continue
+                weight = product // 2
+                ratio = Fraction(comb(p*a, p*b), comb(a, b))
+                expected = (1 + weight*delta
+                            - Fraction(p**4 * product * (a*a-a*b+b*b-3), 4)*h4)
+                if p >= 11:
+                    expected += comb(weight, 2)*delta**2
+                error = ratio - expected
+                check(error.denominator % p != 0 and error.numerator % p**7 == 0,
+                      (p, a, b, error))
+                cases += 1
+    print(f"Seventh-power scaling ratios: {cases:,} exact fractions.")
+
+
+def check_seventh_power_minima():
+    total = 0
+    for p, expected in ((5, 625), (7, 195), (11, 8777)):
+        modulus = p**3
+        delta = comb(2*p-1, p-1) - 1
+        check(delta % p**3 == 0 and delta % p**4 != 0, (p, delta))
+        h4 = sum(pow(s**4, -1, modulus) for s in range(1, p)) % modulus
+        gamma = (delta//p**3 + p*h4) % modulus
+        inverse_two = pow(2, -1, modulus)
+        h1, h2 = [0], [0]
+        for i in range(1, p):
+            inverse = pow(i, -1, modulus)
+            h1.append((h1[-1] + inverse) % modulus)
+            h2.append((h2[-1] + inverse**2) % modulus)
+        passing = {p**4}
+        for ell in range(2, p**3, 2):
+            a, remainder = divmod(ell-1, p**2)
+            b, d = divmod(remainder, p)
+            left = ell*gamma + p**2*inverse_two*ell**2*h4
+            right = 2*(h1[a] + p*h1[b] - p**2*a*h2[b] + p**2*h1[d])
+            if (left - right) % modulus == 0:
+                passing.add(p*ell-1)
+        check(min(passing) == expected, (p, passing, expected))
+        formula = PrimePowerBinomial(p, 7)
+        n = formula.modulus
+        for c in range(1, p**4+1):
+            residue = formula.choose(n*(n*c-1), n*c)
+            check((residue == n-1) == (c in passing), (p, c, residue))
+            total += 1
+        print(f"p = {p}: seventh-power minimum at c = {expected:,}, a(p^7) = {n*expected-1:,}.")
+    print(f"Seventh-power minima: {total:,} admissible candidates checked.")
+
+
 def check_minimum(p, exponent, expected):
     formula = PrimePowerBinomial(p, exponent)
     n = formula.modulus
@@ -182,22 +241,44 @@ def check_exact_minima():
 
 
 def check_wolstenholme_examples():
-    for p, expected_quotient in ((16_843, 3_323), (2_124_679, 1_624_374)):
+    records = (
+        (16843, 168483852, 83574966, None),
+        (2124679, 1404255092449, 4965374823, 4366807161790),
+    )
+    for p, expected_quotient, expected_h4, expected_ell in records:
         check(is_prime(p), (p, "primality"))
-        modulus = p**5
+        modulus = p**6
+        p2 = p*p
         central = 1
+        h4 = 0
+        harmonic = array("Q", [0])
         for u in range(1, p):
-            central = central * (1 + p * pow(u, -1, modulus)) % modulus
+            inverse = pow(u, -1, modulus)
+            central = central * (1 + p*inverse) % modulus
+            h4 = (h4 + pow(inverse, 4, p2)) % p2
+            harmonic.append((harmonic[-1] + inverse) % p2)
         quotient, remainder = divmod(central - 1, p**4)
-        check(remainder == 0 and quotient == expected_quotient != 0, (p, quotient, remainder))
-        print(f"p = {p:,}: (C_1 - 1) / p^4 is congruent to {quotient:,} modulo p.")
-        harmonic = 0
-        for j in range(1, p - 1):
-            harmonic = (harmonic + pow(j, -1, p)) % p
+        check(remainder == 0 and quotient == expected_quotient and quotient % p != 0,
+              (p, quotient, remainder))
+        check(h4 == expected_h4 and h4 % p == 0, (p, h4))
+        print(f"p = {p:,}: (C_1 - 1) / p^4 is congruent to {quotient % p:,} modulo p.")
+        for j in range(1, p-1, 2):
             ell = j + 1
-            if ell % 2 == 0:
-                check((2 * harmonic - ell * quotient) % p != 0, (p, ell))
+            check((2*harmonic[j] - ell*quotient) % p != 0, (p, ell))
         print(f"p = {p:,}: sixth-power rule gives c = p^2, so a(p^6) = p^8 - 1.")
+
+        gamma = (quotient + h4) % p2
+        inverse_gamma = pow(gamma, -1, p)
+        first = None
+        for v, h_v in enumerate(harmonic):
+            j = (2*h_v*inverse_gamma - 1) % p
+            ell = v*p + j + 1
+            if ell % 2 == 0 and (ell*gamma - 2*h_v - 2*p*harmonic[j]) % p2 == 0:
+                first = ell
+                break
+        check(first == expected_ell, (p, first, expected_ell))
+        c = p**3 if first is None else p*first - 1
+        print(f"p = {p:,}: seventh-power rule gives c = {c:,}.")
 
 
 def check_binary_minima():
@@ -230,5 +311,7 @@ if __name__ == "__main__":
     check_exact_minima()
     check_sixth_power_ratios()
     check_sixth_power_minima()
+    check_seventh_power_ratios()
+    check_seventh_power_minima()
     check_wolstenholme_examples()
     print("All checks passed.")

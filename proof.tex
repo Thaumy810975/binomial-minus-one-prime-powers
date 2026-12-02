@@ -15,7 +15,7 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. We determine the exact minimum at $p^4$, $p^5$ and $p^6$ for $p\ge5$. The fifth- and sixth-power criteria use finite harmonic sums modulo $p$ and $p^2$. We construct solutions for all odd prime powers and determine the exact minimum for every even power of $2$.
+Let $a(n)$ be the first nonnegative $k$ for which $\binom{nk}{k+1}$ is congruent to $-1$ modulo $n$, or $-1$ if none exists. We give a criterion for when $a(p^e)=p^e-1$ for any prime power. We determine the exact minimum at $p^4$ through $p^7$ for $p\ge5$. The criteria at exponents five through seven use finite harmonic sums. We construct solutions for all odd prime powers and determine the exact minimum for every even power of $2$.
 \end{abstract}
 
 \section{Problem and prior results}
@@ -420,6 +420,196 @@ In every case $nc-1$ increases strictly with $c$, which gives
 the claimed minimum.
 \end{proof}
 
+\section{The minimum at seventh powers}
+
+Write $h_j^{(2)}=\sum_{s=1}^j s^{-2}$ for $0\le j<p$, with an empty
+sum equal to zero. Continue to use the notation $\Delta,H_i,h_j$
+from the preceding sections, and set $R(A,B)=\binom{pA}{pB}/\binom AB$.
+For related central binomial congruences
+modulo $p^7$, see Me\v{s}trovi\'c~\cite{mestrovic}.
+
+\begin{lemma}\label{lem:ratio-seven}
+For $p\ge11$, the ratio in Lemma~\ref{lem:ratio-six} satisfies
+\[
+ R(A,B)\equiv 1+w\Delta+\binom{w}{2}\Delta^2
+   -\frac{p^4ABD}{4}(A^2-AB+B^2-3)H_4\pmod{p^7},
+ \qquad w=ABD/2.
+\]
+For every $p\ge5$, if $p\mid ABD$ then
+\eqref{eq:ratio-six} holds modulo $p^7$.
+\end{lemma}
+
+\begin{proof}
+First suppose $p\mid AD$. In the proof of
+Lemma~\ref{lem:ratio-six}, the linear paired correction is
+$p^2AD\sum f_u$. The sum was evaluated modulo $p^4$, which
+suffices modulo $p^7$ now that $p\mid AD$. The quadratic correction
+was evaluated to precision $p^2$ before multiplication by
+$p^4(AD)^2$, so its error is divisible by $p^8$. Higher terms
+contain $p^9$. When $\Delta$ is substituted using its congruence
+modulo $p^6$, multiplication by $ABD/2$ raises the precision to
+$p^7$. If $p\mid B$, exchange $B$ and $D$ in the binomial
+ratio. This preserves $ABD$ and $A^2-AB+B^2$, so the formula
+continues to hold.
+
+Now let $p\ge11$. The sums $H_2,H_4,H_6$ vanish modulo $p$:
+for each exponent $i< p-1$ under consideration, multiplication
+by a unit whose $i$-th power differs from $1$ permutes the
+units. Expanding $(p-s)^{-5}$ modulo $p^2$ and summing
+gives $2H_5\equiv-5pH_6\equiv0\pmod{p^2}$. The degree-three
+expansion of $(p-s)^{-3}$ therefore yields
+$2H_3\equiv-3pH_4\pmod{p^4}$, since the additional terms
+have factors $p^2H_5$ and $p^3H_6$.
+
+With the same notation as in Lemma~\ref{lem:ratio-six}, expand
+$u=s+pt$ inside the inverse power sums. The expression
+$S_2+P S_3+P^2 S_4+P^3 S_5+P^4 S_6$ is unchanged modulo $p^5$
+from its formula modulo $p^4$ there: the extra terms are all
+multiples of $p^3H_5$ or $p^4H_6$, which vanish at the new precision.
+Using the strengthened relation between $H_3$ and $H_4$ gives
+\[
+ -2\sum f_u\equiv BH_2+\tfrac12p^2(B^3-2B)H_4\pmod{p^5}.
+\]
+Also $2\sum f_u^2\equiv S_4+2P S_5+3P^2S_6\equiv BH_4\pmod{p^3}$:
+the omitted terms involve $pH_5$ or $p^2H_6$. From the
+linear sum we obtain $(\sum f_u)^2\equiv B^2H_2^2/4\pmod{p^3}$.
+The power sums of $f_u$ of degrees $1,2,3$ vanish modulo $p$,
+because $2\sum f_u^j\equiv(-1)^jBH_{2j}\pmod p$ for $j=1,2,3$.
+Newton's identity $6e_3=(\sum f_u)^3-3(\sum f_u)(\sum f_u^2)+2\sum f_u^3$
+shows that the cubic elementary symmetric sum $e_3$ vanishes
+modulo $p$. Terms of degree at least four in the paired
+product contain $p^8$. Combining the linear and quadratic terms,
+the expansion modulo $p^7$ is
+\[
+ 1-\frac{p^2ABD}{2}H_2
+  -\frac{p^4ABD}{4}(B^2-2+AD)H_4
+  +\frac{p^4(ABD)^2}{8}H_2^2.
+\]
+At $A=2,B=1$ this shows
+$\Delta\equiv-p^2H_2-p^4H_4/2+p^4H_2^2/2\pmod{p^7}$.
+Since $H_2,H_4$ vanish modulo $p$, squaring gives
+$\Delta^2\equiv p^4H_2^2\pmod{p^7}$. Substitution gives
+the claim with $w=ABD/2$.
+\end{proof}
+
+\begin{theorem}\label{thm:seventh}
+Let $p\ge5$ and $L=v_p(\Delta)$. Then $a(p^7)=p^7c_*-1$,
+with $c_*$ determined as follows.
+\begin{enumerate}
+ \item If $L\ge7$, take $c_*=1$.
+ \item If $L=5$ or $6$, take the least odd $1\le c<p^2$ with
+ \[
+ \frac{c(c+1)}2\Delta-\frac{p^4c(c+1)}4(c^2+c-2)H_4
+       \equiv p^6 c\,h_{\lfloor c/p\rfloor}\pmod{p^7}.
+ \]
+ If there is no such $c$, take $c_*=p^2$.
+ \item If $L=4$, put $\gamma=\Delta/p^4+H_4$. For even
+ $2\le\ell<p^2$, write $\ell-1=vp+j$ with $0\le j<p$.
+ Take $c_*=p\ell-1$ for the least $\ell$ satisfying
+ $\ell\gamma\equiv2h_v+2p h_j\pmod{p^2}$, or $c_*=p^3$
+ if there is none.
+ \item If $L=3$, put $\gamma=\Delta/p^3+pH_4$. For even
+ $2\le\ell<p^3$, write $\ell-1=p^2 a+pb+d$ with $0\le a,b,d<p$.
+ Take $c_*=p\ell-1$ for the least $\ell$ satisfying
+ \[
+ \ell\gamma+\tfrac12 p^2\ell^2H_4
+   \equiv 2h_a+2p h_b-2p^2 a h_b^{(2)}+2p^2 h_d\pmod{p^3},
+ \]
+ or take $c_*=p^4$ if there is none.
+\end{enumerate}
+In the valuation-four rule, $\gamma$ is a unit, so for each $v$
+the equation modulo $p$ uniquely determines $j$. In the last rule
+$\gamma$ is again a unit. For each $a$, the equation modulo $p$
+determines $d$, and the equation modulo $p^2$ restricts $b$ by
+\[
+ b\gamma-2h_b\equiv (2h_a-(d+1)\gamma)/p\pmod p.
+\]
+The numerator on the right is divisible by $p$ in $\mathbb Z_{(p)}$
+by the choice of $d$.
+\end{theorem}
+
+\begin{proof}
+Set $n=p^7$ and $k=nc-1$ for $c\ge1$, as required by
+Lemma~\ref{lem:min}. The sign of \eqref{eq:basemin} is $(-1)^c$
+modulo $p$ throughout $c\le p^4$, since $p^7c/u$ is divisible
+by $p$ for $1\le u\le c$. All scaling ratios are $1$ modulo $p$,
+so even $c$ fail. For $p=5,7$ direct evaluation gives
+$\Delta=125,1715$, respectively, both of valuation $3$.
+In particular the cases with $L\ge4$ have $p\ge11$, hence
+$H_4\equiv0\pmod p$.
+
+The first ratio has $A=nc-1\equiv-1$ and
+$D=A-c\equiv-(c+1)$ modulo $p^7$. For $L\ge4$ the
+quadratic term in $\Delta$ vanishes, and the first ratio is
+\eqref{eq:first-six} with modulus $p^7$. Later ratios are
+$1$ modulo $p^7$ since their $ABD$ is divisible by $p^3$ and
+$\Delta$ by $p^4$. If $L\ge7$, taking $c=1$ makes both corrections
+zero, since $c^2+c-2=0$. The base coefficient is $-1$ by
+\eqref{eq:basemin} since $u=1$.
+
+For $L=5$ or $6$ and $c<p^2$, the unsigned base product is
+$1-p^6 c h_{\lfloor c/p\rfloor}$ modulo $p^7$. Only
+denominators divisible by $p$ can contribute, and no cross
+product contributes since each correction has valuation at least
+$6$. Combining with the first ratio gives the stated test.
+At $c=p^2$ the base product is $1$ modulo $p^7$
+because $v_p(u)\le v_p(c)=2$. Both ratio corrections vanish
+because $p^2\mid c$, $p^5\mid\Delta$ and $p\mid H_4$.
+
+For $L=4$ and $c<p^3$, every base correction has valuation
+at least $5+v_p(c)$. If $p\nmid c+1$, the ratio correction
+from $\Delta$ has valuation $4+v_p(c)$ and the $H_4$ contribution
+has valuation at least $5+v_p(c)$. This excludes all such
+odd $c$. For the others, write $c=p\ell-1$ with $\ell$ even.
+With $\ell-1=vp+j$, the base correction from denominators
+divisible by $p^2$ is $-p^5c h_v$. Those divisible by $p$
+but not $p^2$ give $-p^6c h_j$ modulo $p^7$: their full unit
+blocks all have zero reciprocal sum modulo $p$ by pairing
+opposite residues. Cross products vanish since the valuation
+of each correction is at least $5$. Since
+$c^2+c-2=-2-p\ell+p^2\ell^2$ and $p\mid H_4$,
+the first ratio is $1+p^5 c\ell(\Delta/p^4+H_4)/2$ modulo $p^7$.
+The criterion follows by dividing the total correction by
+$p^5c/2$. At $c=p^3$ the base product and both scaling
+corrections have the required residues since $v_p(u)\le3$ and
+$v_p(c)=3$.
+
+For $L=3$ and $c<p^4$, every base correction has valuation at
+least $4+v_p(c)$. If $p\nmid c+1$ and $v_p(c)\le2$, the first
+ratio correction from $\Delta$ has valuation $3+v_p(c)$ by
+\eqref{eq:ratio-six} modulo $p^6$. The $H_4$ term has valuation
+at least $4+v_p(c)$. If $v_p(c)=3$, the same comparison holds
+modulo $p^7$ by the $p\mid ABD$ case of Lemma~\ref{lem:ratio-seven}.
+In each case later ratios have corrections in
+$p^{6+v_p(c)}\mathbb Z_{(p)}$ (at least modulo $p^7$), because
+their product $ABD$ has $p$-valuation at least $3+v_p(c)$.
+This excludes such a $c$. For $c=p\ell-1$ odd, later ratios
+are $1$ modulo $p^7$ because $p\mid D$ before scaling.
+For this first ratio, the $p\mid ABD$ case of
+Lemma~\ref{lem:ratio-seven} again applies. Its correction, after
+division by $p^4c/2$, is
+$\ell(\Delta/p^3+pH_4)+p^2\ell^2 H_4/2$ modulo $p^3$.
+
+It remains to evaluate the base correction for these $c$.
+Denominators divisible by $p^3$ contribute $-p^4c h_a$.
+The denominators $p^2 z$ with $p\nmid z$ have $z\le pa+b$.
+The reciprocal sum over each complete block of units is zero
+modulo $p^2$: each block indexed by $t$ contributes
+$H_1-ptH_2$, and $2H_1\equiv-pH_2\equiv0\pmod{p^2}$ by
+expanding $(p-s)^{-1}$ and pairing. The last partial block
+contributes $h_b-pa h_b^{(2)}$ modulo $p^2$. Denominators
+$pz$ with $p\nmid z$ contribute $-p^6c h_d$ modulo $p^7$,
+again since complete blocks sum to zero modulo $p$. Denominators
+coprime to $p$ have no contribution modulo $p^7$. All cross
+terms vanish, as each original correction has valuation at
+least $4$. The total base correction is therefore
+$-p^4 c(h_a+p h_b-p^2a h_b^{(2)}+p^2h_d)$.
+Adding the first ratio correction and dividing by $p^4c/2$
+gives the claimed criterion. The fallback $c=p^4$ is a
+witness by Theorem~\ref{thm:witness}. In each branch, the
+tests and exclusions cover every earlier candidate.
+\end{proof}
+
 \section{Powers of \texorpdfstring{$2$}{two}}
 
 \begin{theorem}\label{thm:two}
@@ -533,7 +723,12 @@ when $c\ge n$, since $n=2^{2r+1}>5\cdot2^{r-1}-1$.
 
 \section{Reproducibility and acknowledgments}
 
-The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:binary-min} for $1\le r\le10$, checking all earlier admissible candidates. It also verifies the minima for the six odd exponents $3,5,7,9,11,13$. For Theorem~\ref{thm:minimum}, it checks exact ratios in 6,300 instances and exhausts all candidates through the stated upper bounds for $27$ and $p^4,p^5$ with $p=5,7,11,13,17,19$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^5$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the minima are $p^4-1$ at exponent $4$ and $p^6-1$ at exponent $5$. For Theorem~\ref{thm:sixth}, the verifier checks the ratio in 5,040 exact fractions and compares all $1\le c\le p^3$ against modular binomial coefficients for $p=5,7,11,13$. The respective first values of $c$ are $125,343,483,909$. For $p=16843,2124679$ it checks all even $\ell$ in the valuation-four criterion and finds none, so $a(p^6)=p^8-1$ at both primes.
+The companion Python script evaluates the original binomial coefficients modulo prime powers by removing $p$-factors from factorials. It cross-checks this computation against exact integer binomial coefficients on small inputs. It then tests Theorems~\ref{thm:first} and~\ref{thm:witness} on $p^e\le50{,}000$ with $p\le100$, and Theorem~\ref{thm:binary-min} for $1\le r\le10$, checking all earlier admissible candidates. It also verifies the minima for the six odd exponents $3,5,7,9,11,13$. For Theorem~\ref{thm:minimum}, it checks exact ratios in 6,300 instances and exhausts all candidates through the stated upper bounds for $27$ and $p^4,p^5$ with $p=5,7,11,13,17,19$. Tests for $p=16843$ and $p=2124679$ evaluate $C_1$ modulo $p^6$ with a modular product. They give $v_p(C_1-1)=4$ for both primes, so the minima are $p^4-1$ at exponent $4$ and $p^6-1$ at exponent $5$. For Theorem~\ref{thm:sixth}, the verifier checks the ratio in 5,040 exact fractions and compares all $1\le c\le p^3$ against modular binomial coefficients for $p=5,7,11,13$. The respective first values of $c$ are $125,343,483,909$. For $p=16843,2124679$ it checks all even $\ell$ in the valuation-four criterion and finds none, so $a(p^6)=p^8-1$ at both primes. For Theorem~\ref{thm:seventh},
+it checks 2,983 exact scaling ratios and all 17,667 candidates up to
+$c=p^4$ for $p=5,7,11$. For the valuation-four examples it computes
+$\Delta/p^4$ and $H_4$ modulo $p^2$ and checks the digit criterion.
+It gives $c_*=p^3$ for $p=16843$, and
+$c_*=9278063473704815409$ for $p=2124679$.
 
 Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, wrote and ran the verifier, and drafted the notes. The proof and script are supplied for independent checking. Independent human review and priority for these deductions about A383505 have not been established.
 
@@ -543,6 +738,7 @@ Zhang Weizhi initiated the investigation. OpenAI Codex developed the arguments, 
 \bibitem{granville} A. Granville, \emph{Arithmetic properties of binomial coefficients. I. Binomial coefficients modulo prime powers}, CMS Conference Proceedings 20 (1997), 253--276. \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf}{Author's manuscript}.
 \bibitem{helou} C. Helou and G. Terjanian, \emph{On Wolstenholme's theorem and its converse}, Journal of Number Theory 128 (2008), 475--499. \href{https://doi.org/10.1016/j.jnt.2007.06.008}{DOI}.
 \bibitem{kumar} S. Kumar, \emph{Lucas' Theorem modulo $p^n$ via Harmonic sums}, 2026. \href{https://arxiv.org/abs/2610.25248}{arXiv:2610.25248}.
+\bibitem{mestrovic} R. Me\v{s}trovi\'c, \emph{On the mod $p^7$ determination of $\binom{2p-1}{p-1}$}, Rocky Mountain Journal of Mathematics 44 (2014), 633--648. \href{https://arxiv.org/abs/1108.1174}{Author's preprint}.
 \bibitem{cohen} H. Cohen, \emph{Number Theory, Vol. II: Analytic and Modern Tools}, Graduate Texts in Mathematics 240, Springer, 2007. \href{https://doi.org/10.1007/978-0-387-49894-2}{DOI}.
 \end{thebibliography}
 \end{document}
